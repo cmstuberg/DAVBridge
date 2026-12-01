@@ -1,0 +1,20 @@
+BEGIN:VCARD
+VERSION:3.0
+UID:odd-6
+FN:Odd Cases
+N:Cases;Odd;;;
+NOTE:first note
+NOTE:second note
+PHOTO;VALUE=uri:https://example.com/p.jpg
+IMPP:sip:odd@example.com
+TEL;TYPE=PAGER:555-0100
+TEL;TYPE=MAIN:555-0101
+TEL;TYPE=WORK;TYPE=FAX:555-0102
+TEL;TYPE=FAX:555-0103
+X-MSN:odd@msn.example
+X-ICQ:12345
+X-YAHOO;TYPE=WORK:oddy
+item1.X-CUSTOM:custom grouped
+item1.X-ABLabel:custom grouped label
+EMAIL:plain@example.com
+END:VCARD

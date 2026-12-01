@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>DAVBridge</string>
+	<key>CFBundleIconFile</key>
+	<string>DAVBridge.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.ppc.davbridge.prefpane</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>DAV Bridge</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.3</string>
+	<key>CFBundleVersion</key>
+	<string>3</string>
+	<key>CFBundleGetInfoString</key>
+	<string>DAV Bridge 0.3: CalDAV and CardDAV for iCal and Address Book</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.4</string>
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/cmstuberg/DAVBridge/main/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>ydqdVgrqsGJiuPMDp0qF242GJ2or+c2zyRf2uB/4lOw=</string>
+	<key>NSPrincipalClass</key>
+	<string>DBPane</string>
+	<key>NSPrefPaneIconFile</key>
+	<string>DAVBridge.tiff</string>
+	<key>NSPrefPaneIconLabel</key>
+	<string>DAV Bridge</string>
+</dict>
+</plist>

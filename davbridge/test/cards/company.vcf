@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+UID:co-4
+FN:Widgets & Co
+N:;;;;
+ORG:Widgets & Co
+X-ABShowAs:COMPANY
+URL:http://widgets.example
+END:VCARD

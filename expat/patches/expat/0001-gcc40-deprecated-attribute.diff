@@ -1,0 +1,19 @@
+gcc 4.0 (the 10.4 SDK compiler) has no message argument for __deprecated__ (GCC 4.5+).
+
+--- a/lib/expat_external.h	2026-11-30 14:35:41.000000000 -0700
++++ b/lib/expat_external.h	2026-11-30 14:35:41.000000000 -0700
+@@ -128,11 +128,13 @@
+ 
+ /* Marks a function that Expat still provides but that callers should move off
+    of. */
+-#  if defined(__clang__) || defined(__GNUC__)
++#  if defined(__clang__) || (defined(__GNUC__) && (__GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 5)))
+ #    define XML_ATTR_DEPRECATED(message)                                       \
+       __attribute__((__deprecated__(message)))
+ #  elif defined(_MSC_VER)
+ #    define XML_ATTR_DEPRECATED(message) __declspec(deprecated(message))
++#  elif defined(__GNUC__)
++#    define XML_ATTR_DEPRECATED(message) __attribute__((__deprecated__)) /* gcc < 4.5: no message */
+ #  else
+ #    define XML_ATTR_DEPRECATED(message) // empty i.e. no deprecation
+ #  endif

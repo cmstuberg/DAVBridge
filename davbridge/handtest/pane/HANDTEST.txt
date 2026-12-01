@@ -1,0 +1,48 @@
+DAV Bridge 0.3 hand test: the System Preferences pane (board e55, slice 6)
+=========================================================================
+Everything now goes through "DAV Bridge" in System Preferences: accounts, which calendars
+show in iCal, background sync. Same test setup as before:
+  - a NEW, empty Mac user on the Cube (10.5); the claude user is fine on the G3 (10.4);
+  - the Nextcloud TEST account "claude", never your own.
+    Cube: address book "Contacts".   G3: address book "PPC speed test".
+
+IMPORTANT before signing in: the phone's camera opens the QR code's link in a normal Safari
+tab, where you're probably signed in to your OWN Nextcloud. So first, in Safari on the
+phone, open your Nextcloud and log out (log back in after the test). Then the link asks
+you to log in, and you log in as "claude".
+
+Please take screenshots along the way (Cmd-Shift-4, then Space, then click the System
+Preferences window) of the states marked [shot], especially on the G3 (10.4's System
+Preferences window is narrower).
+
+1. Unzip DAVBridge-0.3-pane-handtest.zip. Double-click "DAV Bridge.prefPane". System
+   Preferences offers to install it: choose "Install for this user only". The pane opens:
+   "No accounts yet". [shot]
+
+2. Click +. Account type Nextcloud, the server address, "Sync contacts" on, address book
+   (see above). Click Sign In. A QR code appears. [shot]
+   Scan it with the phone's camera, log in as "claude", grant access.
+   The sheet closes, the account appears, and a first sync starts (spinner at the bottom
+   right). Wait for it to stop. [shot]
+
+3. Open iCal: "Personal (Nextcloud)" and "Contact birthdays (Nextcloud)" are there.
+   Address Book has the contacts.
+
+4. Back in the pane, uncheck "Contact birthdays". It disappears from iCal within a few
+   seconds (10.4's iCal may need a moment). Check it again: it comes back.
+
+5. Click "Look for New Calendars" (nothing new expected). Click "Sync Now".
+
+6. Turn on "Sync in the background". The footer says it's syncing in the background.
+   Make an event in "Personal (Nextcloud)" in iCal: within about 2 minutes it's on the
+   server (Nextcloud web calendar or the phone).
+
+7. Click "Check for Updates...". There's no update feed published yet, so expect an error
+   message; note what it says.
+
+8. Select the account and click -. Confirm. The account goes, the two Nextcloud calendars
+   disappear from iCal, and the sign-in is revoked (Nextcloud: Settings > Security no
+   longer lists it). Turn "Sync in the background" off if it's still on.
+
+Send me: the screenshots, ~/Library/Logs/davbridge.log (counts and field names, no
+contents), and anything that looked wrong or confusing.

@@ -1,0 +1,42 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Appleseed;Johnny;Q.;Dr.;Jr.
+FN:Dr. Johnny Q. Appleseed Jr.
+NICKNAME:Apple
+X-MAIDENNAME:Seedling
+X-PHONETIC-FIRST-NAME:Jonny
+X-PHONETIC-LAST-NAME:Applsd
+ORG:Orchard Inc.;Grafting
+TITLE:Chief Planter
+EMAIL;type=INTERNET;type=HOME;type=pref:johnny@example.org
+EMAIL;type=INTERNET;type=WORK:j.appleseed@orchard.example
+item1.EMAIL;type=INTERNET:old@example.net
+item1.X-ABLabel:_$!<Other>!$_
+TEL;type=CELL;type=VOICE;type=pref:+1 (555) 010-0001
+TEL;type=IPHONE;type=CELL;type=VOICE:+1 555 010 0002
+TEL;type=HOME;type=FAX:+1 555 010 0003
+item2.TEL:+1 555 010 0004
+item2.X-ABLabel:Cabin
+item3.ADR;type=HOME;type=pref:;;1 Orchard Lane\nUnit 2;Appleton;WI;54911;USA
+item3.X-ABADR:us
+ADR;type=WORK:PO Box 9;Suite 100;50 Grove St;Madison;WI;53703;USA
+item4.URL;type=pref:https://orchard.example/
+item4.X-ABLabel:_$!<HomePage>!$_
+URL;type=WORK:https://work.example/johnny
+BDAY;value=date:1974-09-26
+item5.X-ABDATE;type=pref:2001-06-02
+item5.X-ABLabel:_$!<Anniversary>!$_
+item6.X-ABRELATEDNAMES;type=pref:Jane Appleseed
+item6.X-ABLabel:_$!<Spouse>!$_
+X-AIM;type=HOME;type=pref:johnnyaim
+X-JABBER;type=WORK:johnny@xmpp.example
+IMPP;X-SERVICE-TYPE=Skype;type=HOME:skype:johnny.seeds
+item7.X-ABLabel:orphan label
+NOTE:Likes apples\, pears\; and plums.\nSecond line.
+X-ABShowAs:COMPANY
+X-SOCIALPROFILE;type=twitter:x-apple:johnny
+PHOTO;ENCODING=b;TYPE=PNG:iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==
+UID:1A2B3C4D-0000-4000-8000-000000000001
+REV:2024-01-02T03:04:05Z
+END:VCARD

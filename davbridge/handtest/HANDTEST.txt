@@ -1,0 +1,61 @@
+DAVBridge 0.2 hand test (board e55, slice 5: calendars)
+========================================================
+davbridge now also puts the account's calendars into iCal (through Apple's Sync
+Services, on 10.4 and 10.5). Each server calendar shows in iCal as its own calendar,
+named "<name> (Nextcloud)". Your own iCal calendars are never touched or uploaded.
+Contacts work as in 0.1.3 (whole Address Book <-> one address book).
+
+As before: a NEW, empty Mac user, and the Nextcloud TEST account "claude" (the sign-in
+step refuses any other).
+  Cube (10.5):  address book "Contacts"
+  G3   (10.4):  address book "PPC speed test"  (400 made-up contacts)
+Both get the test account's calendars: "Personal" and "Contact birthdays" (read-only).
+
+Everything is written to DAVBridge-results.txt on the test user's Desktop (counts and
+timings only). Send me that file at the end.
+
+0. Make a new user (System Preferences > Accounts > +, Standard), log in as it, and
+   unzip DAVBridge-0.2-handtest.zip there.
+
+1. Double-click "1 Sign in to Nextcloud.command". Server address, then the address book
+   (see above). Open the link on the phone in a PRIVATE tab, log in as "claude", grant
+   access. The window lists the calendars and says "iCal will show 2 calendars".
+
+2. Before the first sync, open iCal and make a calendar of your own: File > New Calendar,
+   call it "Home", and put an event "Local only" in it (any day). Quit iCal.
+
+3. Double-click "2 Sync now.command". Note the time (the first one is the slowest).
+   Open iCal. You should see:
+     "Personal (Nextcloud)" and "Contact birthdays (Nextcloud)" next to "Home".
+     In December 2026, in Personal (Nextcloud):
+       - "Choir", Mondays and Wednesdays 19:00 Berlin time (shown in your time zone);
+         Nov 11, Dec 23 and Dec 28 are skipped; Nov 18 is "Choir (in the church hall)"
+         half an hour earlier;
+       - "Trip to the coast", all day Dec 24 to 27;
+       - "Alarm zoo" on Dec 8, with several alarms;
+       - "Dentist, then lunch" on Dec 3, 9:30 New York time.
+   Birthdays: one all-day event per test contact with a birthday.
+
+4. Run "2 Sync now" again and note the time (goal: under 2 s on the G3 for contacts
+   and calendars together; the agent in step 7 is the faster path).
+
+5. In iCal, in "Personal (Nextcloud)": make a new event, move "Dentist, then lunch" an
+   hour later, delete "Trip to the coast", and give "Choir" an alarm. Also try editing
+   an event in "Contact birthdays (Nextcloud)": it's read-only, so davbridge will put it
+   back. Run "2 Sync now".
+   Check Nextcloud's web Calendar (or the phone): the changes are there, and "Home" and
+   "Local only" are NOT.
+
+6. In Nextcloud's web Calendar: change an event and make a new one. Run "2 Sync now"
+   and check iCal (10.4's iCal can take a few seconds to show it).
+
+7. Double-click "3 Sync in the background.command" (Always Allow if the Keychain asks).
+   Edit an event in iCal: it reaches Nextcloud within about a minute on 10.5, within
+   2 minutes on 10.4. Edit one in Nextcloud: it shows in iCal within 2 minutes.
+
+8. Double-click "4 Stop and sign out.command". The two Nextcloud calendars disappear
+   from iCal (they stay on the server); "Home" stays. Send me DAVBridge-results.txt.
+   You can delete the test user afterwards.
+
+If anything looks wrong, note what you did and what you saw, and send the results file
+plus ~/Library/Logs/davbridge.log (counts and names of changed fields, not event details).
